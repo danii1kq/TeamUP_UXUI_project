@@ -2,11 +2,15 @@
 
 A responsive React and Vite prototype for finding hackathon teammates in Kazakhstan. It connects two demo roles in one browser.
 
+[Figma Slides](https://www.figma.com/slides/zQcWUE6ITk7XhTW179YWri/TeamUp-UX-UI-Final-Defense?node-id=3-2) · [Two-speaker defense script and 13 questions](./DEFENSE.md)
+
 [Participant prototype](https://www.figma.com/proto/MaUDyi53fVNGWNaPuBI1fT/UX-UI-Final?page-id=62-7&node-id=64-683&starting-point-node-id=64%3A683&scaling=contain&content-scaling=fixed) · [Captain prototype](https://www.figma.com/proto/MaUDyi53fVNGWNaPuBI1fT/UX-UI-Final?page-id=5-5&node-id=26-2&starting-point-node-id=26%3A2&scaling=contain&content-scaling=fixed) · [Design file](https://www.figma.com/design/MaUDyi53fVNGWNaPuBI1fT/UX-UI-Final?node-id=64-683) · [Event components](https://www.figma.com/design/MaUDyi53fVNGWNaPuBI1fT/UX-UI-Final?node-id=79-42)
 
 ## Run the demo
 
 Use Node.js 22.12+ or a compatible newer release and npm. The project was built with Node.js 26.
+
+On Windows, double-click `Start-TeamUp.cmd` to install missing dependencies and open the demo on port 5173. Keep the terminal open for the local demo link on slide 13. For a manual start, use the following commands.
 
 ```sh
 npm ci
