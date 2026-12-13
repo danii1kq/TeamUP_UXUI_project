@@ -1,0 +1,117 @@
+import { test, expect } from '@playwright/test'
+test.beforeEach(async ({ page }) => {
+  page.on('pageerror', (e) => {
+    throw e
+  })
+  await page.goto('/')
+})
+const button = (page, name) => page.getByRole('button', { name, exact: true })
+const noScroll = async (page) =>
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true)
+const capture = async (page, filename, testInfo) => {
+  await page.evaluate(() => document.fonts.ready)
+  await page.waitForFunction(() => document.getAnimations().length === 0)
+  await page.screenshot({
+    path: testInfo.outputPath(filename + '.png'),
+    fullPage: true,
+  })
+  await noScroll(page)
+}
+test('publish and manage an application across both roles', async ({
+  page: p,
+}, info) => {
+  const click = async (name) => button(p, name).first().click({ timeout: 4000 })
+  await p.locator('.poster img').last().waitFor()
+  await capture(p, 'home', info)
+  await click('Create team')
+  await click('Sign in with demo account')
+  await click('Continue')
+  await expect(p.getByText('Enter a team name.')).toBeVisible()
+  await click('Use example')
+  await p.getByLabel('Team name *').fill('Steppe Lab')
+  await click('Save draft')
+  await p.reload()
+  await click('Resume draft')
+  await expect(p.getByLabel('Team name *')).toHaveValue('Steppe Lab')
+  await capture(p, 'details', info)
+  await click('Continue')
+  await click('Remove React')
+  await click('Remove TypeScript')
+  await click('Continue')
+  await expect(
+    p.getByText('Add at least one skill for Frontend developer.'),
+  ).toBeVisible()
+  await click('+ Add skill')
+  await p.getByLabel('New skill').fill('React')
+  await p.getByLabel('New skill').press('Enter')
+  await capture(p, 'skills', info)
+  await click('Continue')
+  await click('Publish')
+  await click('View announcement')
+  await expect(p.getByRole('heading', { name: 'Your team' })).toBeVisible()
+  await click('Discover')
+  await p.getByLabel('Team name').fill('Steppe Lab')
+  await click('View team')
+  await click('View profile')
+  await click('Back to team')
+  await click('Apply to join')
+  await p.getByRole('radio', { name: /UI\/UX designer/ }).check()
+  await click('Send application')
+  await expect(
+    p.getByRole('heading', { name: 'Application sent' }),
+  ).toBeVisible()
+  await p.reload()
+  await click('View team')
+  await expect(button(p, 'Apply to join')).toHaveCount(0)
+  await click('My teams')
+  await click('Applicants')
+  await click('View profile')
+  await click('Close')
+  await click('Decline')
+  await click('Confirm decline')
+  await click('Restore')
+  await click('Confirm restore')
+  await click('Accept')
+  await click('Confirm accept')
+  await expect(button(p, 'Accepted · 1')).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await p.reload()
+  await click('Discover')
+  await p.locator('header').getByText('Applications').click()
+  await expect(p.getByText('Accepted', { exact: true })).toBeVisible()
+  await click('View application')
+  await click('View team')
+  await expect(p.getByText(/2 open spots/).first()).toBeVisible()
+  await expect(p.getByText('UI/UX designer', { exact: true })).toHaveCount(0)
+  await noScroll(p)
+})
+test('search, clear and edit the participant profile', async ({
+  page: p,
+}, info) => {
+  await p.locator('.event').nth(1).getByText('View teams').click()
+  await expect(p.locator('.cards article')).toHaveCount(2)
+  await p
+    .getByRole('combobox', { name: 'Role' })
+    .selectOption('Frontend developer')
+  await p.getByRole('combobox', { name: 'Tech stack' }).selectOption('Python')
+  await expect(p.getByText('No teams match your filters')).toBeVisible()
+  await button(p, 'Clear filters').first().click()
+  await expect(p.locator('.cards article')).toHaveCount(4)
+  await capture(p, 'discover', info)
+  await button(p, 'View team').first().click()
+  await capture(p, 'team', info)
+  await button(p, 'My profile').click()
+  await button(p, 'Edit profile').click()
+  await p.getByLabel('Name', { exact: true }).fill('Dana A.')
+  await p.getByLabel('Portfolio link').fill('https://example.org/')
+  await button(p, 'Save changes').click()
+  await p.reload()
+  await expect(p.getByText('Dana A.')).toBeVisible()
+  await noScroll(p)
+})
