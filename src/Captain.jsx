@@ -94,7 +94,7 @@ export function Editor({ data, update, go, team }) {
   const [draft, setDraft] = useState(() =>
     data.draft && data.draft.id === (team?.id || '')
       ? data.draft
-      : team || emptyListing(),
+      : team || emptyListing(data.settings.defaultEvent),
   )
   const [step, jump] = useState(0),
     [showErrors, show] = useState(false),
@@ -197,7 +197,12 @@ export function Editor({ data, update, go, team }) {
           <button
             className="link"
             onClick={() => {
-              setDraft({ ...sample, id: '', name: 'Steppe Lab' })
+              setDraft({
+                ...sample,
+                id: '',
+                name: 'Steppe Lab',
+                event: draft.event || sample.event,
+              })
               show(false)
             }}
           >

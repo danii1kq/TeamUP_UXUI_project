@@ -3,8 +3,9 @@ import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/pixelify-sans'
 import './style.css'
-import { storageKey, initialData, blankFilters, tags } from './model'
-import { Button, Heading, Bio, Field, Dialog } from './ui'
+import { storageKey, initialData, blankFilters, defaultSettings } from './model'
+import { Button } from './ui'
+import { CaptainSettings, ParticipantProfile } from './Settings'
 import {
   Home,
   Discover,
@@ -24,12 +25,12 @@ const screens = {
   sent: Application,
   status: Application,
   applications: Application,
-  profile: Profile,
+  profile: ParticipantProfile,
   workspace: Workspace,
   create: Editor,
   published: Workspace,
   applicants: Applicants,
-  settings: Profile,
+  settings: CaptainSettings,
 }
 const menus = {
   participant: [
@@ -53,120 +54,9 @@ function read() {
       Array.isArray(data.teams) &&
       Array.isArray(data.applications)
     )
-      return data
+      return { ...data, settings: { ...defaultSettings, ...data.settings } }
   } catch {}
   return initialData()
-}
-function Profile({ data, update, mode }) {
-  const person = data.profiles[mode]
-  const [editing, edit] = useState(false),
-    [reset, confirm] = useState(false)
-  function save(e) {
-    e.preventDefault()
-    const changes = Object.fromEntries(new FormData(e.target))
-    Object.keys(changes).forEach((k) => (changes[k] = changes[k].trim()))
-    if (!changes.name) return
-    changes.skills = tags(changes.skills)
-    update({
-      ...data,
-      profiles: { ...data.profiles, [mode]: changes },
-      teams: data.teams.map((t) =>
-        mode === 'captain' && t.managed ? { ...t, owner: changes } : t,
-      ),
-    })
-    edit(false)
-  }
-  return (
-    <>
-      <Heading
-        title={editing ? 'Edit profile' : 'My profile'}
-        sub={
-          (mode === 'captain' ? 'Captain' : 'Participant') +
-          ' demo profile · stored in this browser'
-        }
-      />
-      {editing ? (
-        <form className="panel stack" onSubmit={save}>
-          {[
-            ['name', 'Name'],
-            ['city', 'Location'],
-            ['headline', 'Headline'],
-            ['bio', 'Bio'],
-            ['skills', 'Skills, separated by commas'],
-            ['link', 'Portfolio link'],
-          ].map(([key, label]) => (
-            <Field key={key} title={label}>
-              {key === 'bio' ? (
-                <textarea
-                  name="bio"
-                  maxLength={500}
-                  defaultValue={person.bio}
-                />
-              ) : (
-                <input
-                  name={key}
-                  maxLength={key === 'name' ? 50 : 240}
-                  type={key === 'link' ? 'url' : 'text'}
-                  placeholder={key === 'link' ? 'https://example.com' : ''}
-                  pattern={
-                    key === 'link'
-                      ? 'https?://.+'
-                      : key === 'name'
-                        ? '.*\\S.*'
-                        : undefined
-                  }
-                  required={key === 'name'}
-                  defaultValue={
-                    key === 'skills' ? person.skills.join(', ') : person[key]
-                  }
-                />
-              )}
-            </Field>
-          ))}
-          <div className="between">
-            <Button kind="secondary" onClick={() => edit(false)}>
-              Cancel
-            </Button>
-            <Button type="submit">Save changes</Button>
-          </div>
-        </form>
-      ) : (
-        <>
-          <div className="panel stack">
-            <Bio person={person} />
-            <Button onClick={() => edit(true)}>Edit profile</Button>
-          </div>
-          <div className="bar">
-            <button className="link" onClick={() => confirm(true)}>
-              Reset demo data
-            </button>
-          </div>
-        </>
-      )}
-      {reset && (
-        <Dialog title="Reset this demo?" close={() => confirm(false)}>
-          <p>
-            This removes your local edits, listings and decisions and restores
-            the example data.
-          </p>
-          <div className="actions">
-            <Button kind="secondary" onClick={() => confirm(false)}>
-              Cancel
-            </Button>
-            <Button
-              onClick={() => {
-                localStorage.removeItem(storageKey)
-                location.hash = ''
-                location.reload()
-              }}
-            >
-              Reset demo
-            </Button>
-          </div>
-        </Dialog>
-      )}
-    </>
-  )
 }
 function SignIn({ data, update, go }) {
   return (
@@ -210,6 +100,11 @@ function App() {
   const go = (target) => {
     location.hash = target
   }
+  function resetDemo() {
+    update(initialData())
+    filters(blankFilters)
+    go('home')
+  }
   const [key, id] = route.split('/')
   const team = data.teams.find((t) => t.id === id)
   let page = Object.hasOwn(screens, key) ? key : 'home'
@@ -238,6 +133,7 @@ function App() {
       published: 'workspace',
     }[page] || page
   const lock = mode === 'captain' && !data.signedIn
+  const avatarRole = page === 'home' ? 'captain' : mode
   const Screen = screens[page]
   useEffect(() => {
     document.title =
@@ -275,10 +171,16 @@ function App() {
           </button>
           <button
             className="user"
-            aria-label="Open my profile"
-            onClick={() => go(mode === 'captain' ? 'settings' : 'profile')}
+            aria-label={
+              avatarRole === 'captain'
+                ? 'Open captain settings'
+                : 'Open my profile'
+            }
+            onClick={() =>
+              go(avatarRole === 'captain' ? 'settings' : 'profile')
+            }
           >
-            {data.profiles[mode].name[0]}
+            {data.profiles[avatarRole].name[0]}
           </button>
         </nav>
       </header>
@@ -301,10 +203,14 @@ function App() {
               {menus[mode].map(([dest, name, icon]) => (
                 <button
                   key={dest}
+                  aria-label={name}
                   aria-current={selected === dest ? 'page' : undefined}
                   onClick={() => go(dest)}
                 >
-                  <img alt="" src={'./img' + icon + '.svg'} />
+                  <span
+                    aria-hidden="true"
+                    style={{ maskImage: 'url(./img' + icon + '.svg)' }}
+                  />
                   {name}
                 </button>
               ))}
@@ -312,8 +218,20 @@ function App() {
           </aside>
           <main className="work" tabIndex="-1">
             <Screen
-              key={route}
-              {...{ page, mode, team, data, go, update, filter, filters }}
+              key={page === 'settings' ? page : route}
+              view={id}
+              {...{
+                page,
+                mode,
+                team,
+                data,
+                go,
+                update,
+                filter,
+                filters,
+                failure,
+                resetDemo,
+              }}
             />
           </main>
         </div>

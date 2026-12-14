@@ -436,7 +436,10 @@ aside button {
   font-size: 16px;
   font-weight: 500;
 }
-aside button img {
+aside button span {
+  background-color: currentColor;
+  mask-size: contain;
+  mask-repeat: no-repeat;
   width: 14px;
   height: 14px;
 }

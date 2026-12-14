@@ -42,20 +42,33 @@ export function Person({ person, action }) {
       <b className="avatar">{initials(person.name)}</b>
       <div>
         <strong>{person.name}</strong>
-        <p>
-          {person.headline} · {person.city}
-        </p>
+        {(person.headline || person.city) && (
+          <p>{[person.headline, person.city].filter(Boolean).join(' · ')}</p>
+        )}
       </div>
       {action}
     </div>
   )
 }
-export function Bio({ person }) {
+export function Bio({ person, preview = false }) {
   return (
     <>
       <Person person={person} />
-      <p className="prose">{person.bio}</p>
-      <Tags items={person.skills} />
+      {person.bio && (
+        <div>
+          {preview && <h3>About me</h3>}
+          <p className="prose">{person.bio}</p>
+        </div>
+      )}
+      {person.skills.length > 0 &&
+        (preview ? (
+          <div>
+            <h3>Skills</h3>
+            <p>{person.skills.join(', ')}</p>
+          </div>
+        ) : (
+          <Tags items={person.skills} />
+        ))}
       {/^https?:\/\//i.test(person.link) && (
         <a className="link" href={person.link} target="_blank" rel="noreferrer">
           View portfolio ↗

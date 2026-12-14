@@ -1,0 +1,246 @@
+.settings-screen .btn {
+  box-shadow: none;
+  background: var(--sky);
+  padding-inline: 24px;
+  font-size: 17px;
+}
+.settings-screen .btn.secondary {
+  background: var(--input);
+}
+.btn.danger {
+  background: transparent;
+  color: #ff808a;
+  border: 1px solid #70404a;
+  box-shadow: none;
+}
+.btn.danger:hover:not(:disabled) {
+  background: #40262c;
+  color: #ff939c;
+  border-color: var(--error);
+}
+.settings-screen .heading {
+  margin-bottom: 28px;
+}
+.settings-screen .heading p {
+  margin-top: 8px;
+}
+.settings-sections {
+  display: grid;
+  gap: 22px;
+}
+.settings-sections h2 {
+  margin: 0 0 10px;
+  min-height: 28px;
+}
+.settings-screen .card {
+  padding: 23px;
+}
+.settings-screen .person {
+  gap: 16px;
+}
+.settings-screen .avatar {
+  width: 56px;
+  height: 56px;
+  font-size: 21px;
+  background: var(--chip);
+}
+.settings-screen .person strong {
+  font: 600 23px/1.2 var(--pixel);
+}
+.settings-screen .person p,
+.default-event p,
+.visibility-option strong + span {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+  font-size: 14px;
+}
+.settings-profile .actions {
+  gap: 30px;
+  flex-shrink: 0;
+}
+.settings-sections .visibility {
+  padding-block: 0;
+}
+.visibility-option {
+  text-align: left;
+  width: 100%;
+  min-height: 76px;
+  padding-block: 12px;
+}
+.visibility-option + .visibility-option {
+  border-top: 1px solid var(--edge);
+}
+.visibility-option strong,
+.default-event strong {
+  font-weight: 600;
+}
+.toggle {
+  flex: none;
+  height: 26px;
+  width: 46px;
+  padding: 4px;
+  background: #526276;
+  border-radius: 16px;
+  transition: background 0.18s;
+}
+.toggle::before {
+  content: '';
+  display: block;
+  border-radius: 50%;
+  height: 18px;
+  width: 18px;
+  background: var(--text);
+  transition: transform 0.18s;
+}
+[aria-checked='true'] .toggle {
+  background: var(--sky);
+}
+[aria-checked='true'] .toggle::before {
+  transform: translateX(20px);
+  background: var(--bg);
+}
+.settings-sections .default-event {
+  padding-block: 14px;
+}
+.event-options {
+  display: grid;
+  grid-template-columns: 217fr 314fr 206fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.event-options label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  min-height: 44px;
+  cursor: pointer;
+  background: var(--input);
+  border: 1px solid #384859;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 550;
+  text-align: center;
+}
+.event-options label:hover,
+.event-options label:has(:checked) {
+  border-color: var(--sky);
+  color: var(--sky);
+  background: var(--chip);
+}
+.event-options label:has(:focus-visible) {
+  outline: 2px solid var(--sky);
+  outline-offset: 3px;
+}
+.settings-sections .account-actions {
+  padding-block: 20px;
+}
+.account-actions .btn {
+  min-height: 40px;
+  padding-block: 8px;
+}
+.account-actions .secondary {
+  min-width: 132px;
+}
+.save-feedback {
+  font-size: 13px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.save-feedback span {
+  color: #7fddb0;
+  font-size: 14px;
+  font-weight: 550;
+}
+.settings-screen .public-preview {
+  min-height: 370px;
+  padding: 28px;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+.public-preview .person {
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--edge);
+}
+.public-preview h3 + p {
+  margin-top: 10px;
+  white-space: pre-wrap;
+}
+.profile-editor {
+  display: grid;
+  gap: 22px;
+}
+.profile-editor .card {
+  gap: 18px;
+}
+.profile-editor .two + label {
+  margin-top: 0;
+}
+.profile-name {
+  position: relative;
+}
+.profile-name:has(button) input {
+  padding-right: 66px;
+}
+.profile-name button {
+  position: absolute;
+  top: 27px;
+  right: 0;
+  height: 48px;
+  padding-inline: 14px;
+}
+@media (max-width: 680px) {
+  .settings-screen .card {
+    padding-inline: 16px;
+  }
+  .settings-profile {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .settings-profile .actions {
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .settings-profile .link {
+    padding: 10px 0;
+  }
+  .settings-screen .btn,
+  .profile-editor .btn {
+    padding-inline: 14px;
+    min-height: 44px;
+    min-width: 0;
+    font-size: 16px;
+  }
+  .event-options {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .settings-screen .between:not(.visibility-option, .heading),
+  .profile-editor .between {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .settings-screen .person {
+    gap: 12px;
+  }
+  .settings-screen .avatar {
+    width: 46px;
+    height: 46px;
+  }
+  .settings-screen .person strong {
+    font-size: 20px;
+  }
+  .settings-screen .public-preview {
+    min-height: 0;
+  }
+  .settings-sections {
+    gap: 18px;
+  }
+  .profile-editor textarea {
+    min-height: 128px;
+  }
+  .settings-screen .save-feedback {
+    margin-bottom: 12px;
+  }
+}

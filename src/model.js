@@ -106,11 +106,11 @@ export const sample = {
   stack: ['React', 'Node.js'],
   owner: captain,
 }
-export const emptyListing = () => ({
+export const emptyListing = (defaultEvent = '') => ({
   ...sample,
   id: '',
   name: '',
-  event: '',
+  event: defaultEvent,
   about: '',
 })
 const seedTeams = [
@@ -200,9 +200,24 @@ const seedTeams = [
   },
 ]
 export const storageKey = 'teamup.demo.v1'
+export const defaultSettings = {
+  showLocation: true,
+  showSkills: true,
+  defaultEvent: '',
+}
+export function publicCaptain(data, team) {
+  if (team && !team.managed) return team.owner
+  const { captain } = data.profiles
+  return {
+    ...captain,
+    city: data.settings.showLocation ? captain.city : '',
+    skills: data.settings.showSkills ? captain.skills : [],
+  }
+}
 export function initialData() {
   return {
     teams: seedTeams,
+    settings: { ...defaultSettings },
     profiles: { captain, participant },
     signedIn: false,
     draft: null,

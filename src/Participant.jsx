@@ -9,6 +9,7 @@ import {
   total,
   spotText,
   initials,
+  publicCaptain,
   apply,
 } from './model'
 import {
@@ -220,7 +221,7 @@ export function Team({ data, go, team }) {
         <RoleList roles={roles} team={team} />
         <h2>Team captain</h2>
         <Person
-          person={team.owner}
+          person={publicCaptain(data, team)}
           action={
             <button className="link" onClick={() => go('captain/' + team.id)}>
               View profile
@@ -248,7 +249,7 @@ export function Team({ data, go, team }) {
     </>
   )
 }
-export function CaptainProfile({ team, go }) {
+export function CaptainProfile({ team, go, data }) {
   return (
     <>
       <Heading
@@ -256,7 +257,7 @@ export function CaptainProfile({ team, go }) {
         sub={team.name + '　·　' + eventFor(team.event).name}
       />
       <div className="panel stack">
-        <Bio person={team.owner} />
+        <Bio person={publicCaptain(data, team)} />
       </div>
       <div className="bar">
         <Button kind="secondary" onClick={() => go('team/' + team.id)}>
