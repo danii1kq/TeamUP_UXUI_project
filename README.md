@@ -29,6 +29,17 @@ The two Figma flows use independent presentation sessions with preset values. Th
 
 No backend, real authentication, event registration, email delivery, chat or cross-device sync is included. Avoid entering personal data. The app uses localStorage under `teamup.demo.v1`. Fonts and artwork are served locally. Following an external event or portfolio link leaves the demo.
 
+## Captain settings
+
+[Open the Figma prototype](https://www.figma.com/proto/MaUDyi53fVNGWNaPuBI1fT/UX-UI-Final?page-id=5-5&node-id=105-64&starting-point-node-id=105%3A64&scaling=contain&content-scaling=fixed) · [Inspect the Settings screens](https://www.figma.com/design/MaUDyi53fVNGWNaPuBI1fT/UX-UI-Final?node-id=105-64)
+
+Open the avatar on the home page, or choose **My teams**, sign in and open **Settings**. The web routes are `#settings`, `#settings/edit` and `#settings/preview`. Participant pages keep their own **My profile**.
+
+- Set **Show location** and **Show skills**, then choose **Preview**. In React, visit Qazaq Coders from Discover to see the same public details. Hiding a field keeps the original value in the editor.
+- Choose **Edit profile**. Use **Clear** to try the name validation. Try **Use example** and **Cancel**, then save a change. Figma uses presets within a presentation session. React accepts typed values and stores them in this browser.
+- Choose **PITCH UP** or **YouthEra Hackathon 2026** and open **Create listing**. Preferences save automatically. The default only applies to a fresh listing. **Ask each time** leaves the event blank. CADATHON is an individual event.
+- **Sign out** keeps local demo data. **Reset demo data** restores the initial state of both roles in React. Both actions require confirmation.
+
 ## Verification
 
 ```sh
