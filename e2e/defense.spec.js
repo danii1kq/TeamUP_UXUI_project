@@ -21,6 +21,42 @@ const capture = async (page, filename, testInfo) => {
   })
   await noScroll(page)
 }
+test('event details stay in TeamUp and listing actions match', async ({
+  page: p,
+}, info) => {
+  const dialog = p.getByRole('dialog')
+  await expect(p.locator('main a[href^="http"]')).toHaveCount(0)
+  await button(p, 'Event details').click()
+  await expect(dialog).toContainText('CADATHON International 2026')
+  await expect(dialog).toContainText('individual event')
+  await expect(button(dialog, 'View teams')).toHaveCount(0)
+  await button(dialog, 'Close').click()
+  await p.locator('.poster').first().click()
+  await expect(dialog).toContainText('Republican Startup Battle')
+  await button(dialog, 'View teams').click()
+  await expect(p.getByLabel('Hackathon')).toHaveValue('pitch')
+
+  await button(p, 'My teams').click()
+  await button(p, 'Sign in with demo account').click()
+  const team = p.getByRole('article').filter({ hasText: 'Qazaq Coders' })
+  await expect(button(team, 'View listing')).toBeVisible()
+  await expect(button(team, 'Applicants')).toBeVisible()
+  await p.mouse.move(0, 0)
+  await capture(p, 'my-teams', info)
+  const styles = await team.getByRole('button').evaluateAll((buttons) =>
+    buttons.map((el) => {
+      const { width, height, backgroundColor, color, fontSize, boxShadow } =
+        getComputedStyle(el)
+      return { width, height, backgroundColor, color, fontSize, boxShadow }
+    }),
+  )
+  expect(styles[0]).toEqual(styles[1])
+  await button(team, 'View listing').click()
+  await expect(p.locator('h1')).toHaveText('Your team')
+  await button(p, 'My teams').click()
+  await button(team, 'Applicants').click()
+  await expect(p.locator('h1')).toHaveText('Applicants')
+})
 test('publish and manage an application across both roles', async ({
   page: p,
 }, info) => {

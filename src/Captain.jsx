@@ -426,14 +426,11 @@ export function Workspace({ data, go, page, team }) {
                   {eventFor(t.event).name} ·{' '}
                   {spotText(total(remaining(t, data.applications)))}
                 </p>
-                <div className="actions">
+                <div className="listing-actions">
                   <Button kind="flat" onClick={() => go('published/' + t.id)}>
                     View listing
                   </Button>
-                  <Button
-                    kind="secondary"
-                    onClick={() => go('applicants/' + t.id)}
-                  >
+                  <Button kind="flat" onClick={() => go('applicants/' + t.id)}>
                     Applicants
                   </Button>
                 </div>

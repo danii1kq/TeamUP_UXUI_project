@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 import {
   events,
   eventFor,
-  eventLink,
   blankFilters,
   matches,
   remaining,
@@ -14,6 +13,7 @@ import {
 } from './model'
 import {
   Button,
+  Dialog,
   Heading,
   Trophy,
   Tags,
@@ -26,6 +26,7 @@ import {
 } from './ui'
 
 export function Home({ go, filters }) {
+  const [details, setDetails] = useState(null)
   const discover = (event = '') => {
     filters({ ...blankFilters, event })
     go('discover')
@@ -55,18 +56,17 @@ export function Home({ go, filters }) {
       <div className="events">
         {events.map((e) => (
           <article className="event" key={e.id}>
-            <a
+            <button
               className="poster"
-              href={eventLink(e)}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={'Open ' + e.title + ' on hackathon.kz'}
+              onClick={() => setDetails(e)}
+              aria-haspopup="dialog"
+              aria-label={'Event details for ' + e.title}
             >
               <img
                 src={'./events/' + e.id + '.jpg'}
                 alt={e.title + ' poster'}
               />
-            </a>
+            </button>
             <div className="info">
               <div className="between">
                 <b>{e.date}</b>
@@ -77,32 +77,44 @@ export function Home({ go, filters }) {
                 {e.city}　/　{e.org}
               </p>
             </div>
-            <div className="between">
-              <a href={eventLink(e)} target="_blank" rel="noreferrer">
-                hackathon.kz ↗
-              </a>
-              {e.solo ? (
-                <a
-                  className="btn flat"
-                  href={eventLink(e)}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Event details
-                </a>
-              ) : (
-                <Button kind="flat" onClick={() => discover(e.id)}>
-                  View teams
-                </Button>
-              )}
-            </div>
+            {e.solo ? (
+              <Button
+                kind="flat"
+                aria-haspopup="dialog"
+                onClick={() => setDetails(e)}
+              >
+                Event details
+              </Button>
+            ) : (
+              <Button kind="flat" onClick={() => discover(e.id)}>
+                View teams
+              </Button>
+            )}
           </article>
         ))}
       </div>
       <footer className="between">
-        <span>Event listings and posters from hackathon.kz</span>
-        <span>TeamUp demo　/　Applications stay on this device</span>
+        <span>TeamUp demo</span>
+        <span>Applications stay on this device</span>
       </footer>
+      {details && (
+        <Dialog title={details.title} close={() => setDetails(null)}>
+          <p>
+            {details.date} · {details.city} · {details.org}
+          </p>
+          <p>{details.description}</p>
+          <div className="actions">
+            <Button kind="flat" onClick={() => setDetails(null)}>
+              Close
+            </Button>
+            {!details.solo && (
+              <Button kind="flat" onClick={() => discover(details.id)}>
+                View teams
+              </Button>
+            )}
+          </div>
+        </Dialog>
+      )}
     </main>
   )
 }

@@ -27,7 +27,7 @@ Open the local Vite URL. For a production build run `npm run build`, then `npm r
 
 The two Figma flows use independent presentation sessions with preset values. The web app supports typed input, editable profiles, a saved draft, multiple published listings and a shared application record. The captain can review applications across the sample teams for demonstration. An application contains a snapshot of the profile at submission.
 
-No backend, real authentication, event registration, email delivery, chat or cross-device sync is included. Avoid entering personal data. The app uses localStorage under `teamup.demo.v1`. Fonts and artwork are served locally. Following an external event or portfolio link leaves the demo.
+No backend, real authentication, event registration, email delivery, chat or cross-device sync is included. Avoid entering personal data. The app uses localStorage under `teamup.demo.v1`. Fonts and artwork are served locally. Event posters open details inside TeamUp. Portfolio links can open external sites.
 
 ## Captain settings
 

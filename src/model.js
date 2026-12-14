@@ -7,7 +7,7 @@ export const events = [
     type: 'Pitch Up',
     city: 'Online',
     org: 'Pitch Up',
-    slug: 'pitchup-startup-battle-2026',
+    description: 'Pitch your startup idea on your own or with a team.',
   },
   {
     id: 'youth',
@@ -17,7 +17,8 @@ export const events = [
     type: 'Hackathon',
     city: 'Karaganda',
     org: 'Youth Pitch Hub',
-    slug: 'youthera-hackathon-2026',
+    description:
+      'Join a team in Karaganda and build a hackathon project together.',
   },
   {
     id: 'cad',
@@ -27,12 +28,12 @@ export const events = [
     type: 'Solo CAD',
     city: 'Online',
     org: 'Delta.ftc',
-    slug: 'cadathon-international-2026',
+    description:
+      'Design a CAD model online. This is an individual event, so you don’t need a team.',
     solo: true,
   },
 ]
 export const eventFor = (id) => events.find((e) => e.id === id)
-export const eventLink = (e) => 'https://hackathon.kz/hackathon?slug=' + e.slug
 export const tags = (text) => [
   ...new Set(
     text
