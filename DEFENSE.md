@@ -1,169 +1,140 @@
-# TeamUp | Текст защиты
+# TeamUp | Текст защиты на двоих
 
-[Figma Slides](https://www.figma.com/slides/zQcWUE6ITk7XhTW179YWri/TeamUp-UX-UI-Final-Defense?node-id=3-2) · 5 минут на двоих · Английский A2
+[Figma Slides](https://www.figma.com/slides/zQcWUE6ITk7XhTW179YWri/TeamUp-UX-UI-Final-Defense?node-id=3-2) · Английский A2-B1 · Около 11 минут с демонстрацией
 
-Читайте вслух только английские реплики. *Курсивом отмечены действия.* Время отсчитывается с начала выступления.
+**A · Даниил** ведёт часть капитана. **B · Напарник** ведёт часть участника. Английский текст произносите вслух. *Курсивом отмечены действия на экране.*
 
-| Текст | Слайды |
-| --- | --- |
-| [A · Даниил, капитан](#a) | 1, 3, 6, 7, 9, 10, 13, 14, 15 |
-| [B · Напарник, участник](#b) | 2, 4, 5, 6, 8, 11, 12, 13, 14, 15 |
+## До выступления
 
-На слайдах 6 и 14 выступают A → B, на 13-м A → B → A → B, на 15-м A → B → A.
+- **A** Открой [прототип капитана](https://www.figma.com/proto/MaUDyi53fVNGWNaPuBI1fT/UX-UI-Final?page-id=5-5&node-id=26-2&starting-point-node-id=26%3A2&scaling=contain&content-scaling=fixed). Нажми верхнюю кнопку Create team → Sign in. Оставь форму пустой. В [редакторе](https://www.figma.com/design/MaUDyi53fVNGWNaPuBI1fT/UX-UI-Final?node-id=26-38) выбери Continue во вкладке Prototype.
+- **B** Открой [прототип участника](https://www.figma.com/proto/MaUDyi53fVNGWNaPuBI1fT/UX-UI-Final?page-id=62-7&node-id=64-683&starting-point-node-id=64%3A683&scaling=contain&content-scaling=fixed) в отдельной вкладке. Начни с главной страницы.
+- **Вместе** Запустите `Start-TeamUp.cmd`. Откройте [React](http://localhost:5173/) в новом приватном окне. Для слайда 13 используйте одну вкладку на двоих.
 
-**До выступления**
+## Выступление
 
-- **A** В [прототипе капитана](https://www.figma.com/proto/MaUDyi53fVNGWNaPuBI1fT/UX-UI-Final?page-id=5-5&node-id=26-2&starting-point-node-id=26%3A2&scaling=contain&content-scaling=fixed) нажми верхнюю кнопку Create team → Sign in. Оставь форму пустой. В [редакторе](https://www.figma.com/design/MaUDyi53fVNGWNaPuBI1fT/UX-UI-Final?node-id=26-38) открой Prototype и условие кнопки Continue.
-- **B** В [прототипе участника](https://www.figma.com/proto/MaUDyi53fVNGWNaPuBI1fT/UX-UI-Final?page-id=62-7&node-id=64-683&starting-point-node-id=64%3A683&scaling=contain&content-scaling=fixed) выбери YouthEra → View teams. Оставь на экране две команды. Для слайда 11 используй эту отдельную вкладку.
-- **Вместе** Для слайда 13 запустите `Start-TeamUp.cmd`. В новом приватном окне откройте [React](http://localhost:5173/) → My teams → Sign in with demo account. В той же вкладке откройте [Qazaq Coders](http://localhost:5173/#team/qazaq). Весь показ React проведите в ней.
+### 01 / TeamUp · 0:00-0:32 · A
 
----
+Imagine it’s Friday evening. We need to show our app on Sunday. We have two developers, but we need a designer to test the sign-up page. A designer at our university is looking for a project. How do we find each other?
 
-## A
+That’s why we built TeamUp. It helps people in Kazakhstan find teammates for hackathons. I’ll show the captain’s side, and my partner will show how to join a team.
 
-**Даниил · Капитан** · Слайды 1, 3, 6, 7, 9, 10, 13, 14, 15
+### 02 / The missing role · 0:32-1:02 · B
 
-### 01 · TeamUp · 0:00-0:15
+Let’s say I’m that designer. I see that Qazaq Coders is building a calendar for students. It sounds interesting, but can a beginner join? What would I actually do?
 
-Hi! TeamUp helps people in Kazakhstan find teammates for hackathons. Imagine we’re building a calendar for campus events. Who can design our app?
+The team needs one junior designer to make event cards and test the sign-up page. I know Figma, so I’d like to learn more.
 
-### 03 · Project goals · 0:28-0:42
+### 03 / Project brief · 1:02-1:35 · A
 
-*Ответь на вопрос B о новичке. Покажи три шага на слайде.*
+We started with three questions. Can a captain explain the project and list the skills they need? Can a student find that role and apply? If the student comes back tomorrow, can they see the captain’s answer?
 
-Yes, they need a junior designer. The captain lists the skills for each role. You can apply once per team and check the result.
+Our demo works on phones and computers. It saves data in one browser. We left real accounts and chat for later.
 
-### 06 · User flows · Captain · 1:13-1:25
+### 04 / Event research · 1:35-2:05 · B
 
-*Начни с верхней схемы. Передай слово B на этом же слайде.*
+When we compared these events, we noticed that the same button didn’t make sense for all three.
 
-I describe the project and choose the roles. I check my post before I publish it. Then I review applications.
+At PITCH UP, you can present a startup idea alone or with a team. At YouthEra, you can look for teammates. But at CADATHON, everyone works alone. So the last card opens the event details.
 
-### 07 · UI kit · 1:36-1:51
+### 05 / Jobs to be done · 2:05-2:42 · B
 
-Blue buttons are easy to see on a dark screen. We chose Pixelify Sans for titles and Inter for small text. Red shows errors.
+Our main users are students, junior developers, designers and team captains. We used Jobs to Be Done to understand what each person needs and why.
 
-### 09 · The captain’s form · 2:05-2:20
+For example, I want to join YouthEra and use my Figma skills. The captain needs a designer before Sunday. To help us find each other, we use the same role name in the captain’s form, the filters and the application.
 
-*Покажи форму слева и такие же роли в заявке справа.*
+### 06 / User flows · 2:42-3:27 · A → B
 
-I designed the captain’s form. Here I need two developers and one designer. The developers use React. The designer makes event cards in Figma.
+**A** As captain, I start with my project idea. Then I add the skills and say how many people I need. Before I publish, I can check everything. If I miss a field, the form shows me where to fix it.
 
-### 10 · Figma · Publish a team · 2:20-2:54
+**B** As a participant, I start with a question. Which team should I join? I compare teams, read about the captain and choose a role. If I find no teams, I can clear the filters. After I apply, I can come back and check my status.
 
-*На пустой форме нажми Continue. В редакторе покажи `hasError` в условии кнопки. Вернись в прототип.*
+### 07 / UI kit · 3:27-4:07 · A
 
-I click Continue. The form is empty. See the red lines? The variable `hasError` works like a switch. When it’s true, we see the errors.
+We chose a dark background so the posters and blue buttons are easy to see. Pixelify Sans gives the titles a video game look. We use Inter for longer text because it’s easy to read.
 
-*Hackathon → YouthEra Hackathon 2026 → Continue → Continue → Publish → View announcement. После показа передай слово B.*
+*При показе карточек открой Inspect components and variants → Events / Event card. Покажи Event и Auto Layout.*
 
-I choose YouthEra. Figma fills in the form. I check the roles and publish my post.
+In Figma, we made one event card with three versions. Auto Layout keeps the spacing even. We can also change the button color on all three cards with one variable.
 
-### 13 · React · Team · 3:36-3:43
+### 08 / Participant screens · 4:07-4:42 · B
 
-*На слайде 13 открой подготовленную вкладку React. Покажи 3 open spots и передай управление B.*
+I designed the search page, team cards and application form. I put the roles and open places in the same spot on every card. This makes it easy to compare teams.
 
-Here’s Qazaq Coders in React. There are three open places.
+The team page tells me what I’ll do and who the captain is. My profile is already in the form, so I just choose a role and write a short message.
 
-### 13 · React · Decision · 3:53-4:13
+### 09 / The handoff · 4:42-5:18 · A
 
-*После Pending открой My teams → Applicants у Qazaq Coders. У Aigerim S. нажми View profile → Close.*
+I designed the captain’s screens. When I create a team, I can say that we need two frontend developers and one designer. The student sees the same choices when they apply.
 
-I check Aigerim’s profile.
+Here’s a question we had to answer. If our team uses React, does our designer need to write React code? No. That’s why each role has its own list of skills. The designer can use Figma while the developers use React.
 
-*Decline → Confirm decline → Restore → Confirm restore → Accept → Confirm accept. Передай управление B.*
+### 10 / Live Figma, captain · 5:18-6:21 · A
 
-If I click Decline by mistake, I can bring her application back. Now I accept it.
+*В прототипе капитана нажми Continue на пустой форме. На словах «Here’s how it works» покажи условие кнопки в редакторе.*
 
-### 14 · Tests · 4:27-4:35
+I’ll click Continue before I fill in the form. See the red lines? They show me what’s missing.
 
-*Вернись на слайд 14. После твоей реплики продолжает B.*
+Here’s how it works. The button checks a variable called `formFilled`. Right now it’s false, so Figma sets `hasError` to true. That’s when the red lines appear.
 
-We tested the form and the filters on two screen sizes.
+*Вернись в прототип. Hackathon → YouthEra Hackathon 2026 → Continue → Continue → Publish → View announcement.*
 
-### 15 · Conclusion · 4:45-4:49
+I’ll choose YouthEra. Figma fills in our example, and the same button takes me to Skills. I can check both roles before I publish.
 
-*Начни финал. Дай B ответить.*
+When I click Publish, `publishModalOpen` becomes true. That opens this window. Now I can view my post.
 
-We found a designer for our app.
+### 11 / Live Figma, participant · 6:21-7:31 · B
 
-### 15 · Questions · 4:55-5:00
+*В прототипе участника выбери YouthEra → View teams → Frontend developer → Python. Покажи пустой результат и нажми Clear filters.*
 
-*После ответа B закончи выступление.*
+I’m using a separate Figma prototype for the student. Here are two teams at YouthEra. I’ll choose Frontend developer and Python. The list is empty because neither team matches both filters. I can clear them and try again.
 
-Thank you! Do you have any questions?
+*YouthEra → UI/UX designer → React → View team. Открой View profile, вернись к команде, затем Apply to join → UI/UX designer → Send application.*
 
----
+This time I’ll look for a design role on a team that uses React. Here’s Qazaq Coders. I can check the captain’s profile, choose the design role and send my application.
 
-## B
+*Discover → открой Qazaq Coders ещё раз → View application.*
 
-**Напарник · Участник** · Слайды 2, 4, 5, 6, 8, 11, 12, 13, 14, 15
+Look at the button now. It says View application. Figma remembers that I already applied. I can check my status, and I can’t apply twice.
 
-### 02 · Who needs a designer? · 0:15-0:28
+### 12 / Design to code · 7:31-8:08 · B
 
-*Ответь на вопрос A со слайда 1.*
+*На слайде 12 покажи, как меняется расположение карточек на телефоне.*
 
-I can! I know Figma, but this is my first hackathon. Can a beginner like me join Qazaq Coders?
+We built the web app with React and Vite. In Figma, we designed one team card. We turned it into a React component. Each card shows a different team, but the layout stays the same.
 
-### 04 · Three events · 0:42-0:56
+On a computer, you see two cards side by side. On a phone, you see one card per row. We save the data in the browser, so it’s still there after a refresh.
 
-*Покажи три афиши слева направо.*
+### 13 / Live React · 8:08-9:40 · A → B → A → B
 
-At PITCH UP, you present a startup idea. At YouthEra, you can join a team. At CADATHON, you work alone.
+*В React нажми Create team → Sign in with demo account → Use example. Проверь Steppe Lab и YouthEra. Дважды нажми Continue, затем Publish → View announcement.*
 
-### 05 · Jobs to Be Done · 0:56-1:13
+**A** Let’s try both roles in the app. I’ll create Steppe Lab for YouthEra. We need two frontend developers and one designer. That gives us three open places.
 
-We used Jobs to Be Done. A captain needs a designer. I want to find a team that needs my skills. That’s why we added a role filter.
+*Discover → найди Steppe Lab → View team → Apply to join → UI/UX designer → Send application.*
 
-### 06 · User flows · Participant · 1:25-1:36
+**B** I’ll apply as a designer. My status is Pending. I’m waiting for the captain’s answer, so the design spot is still open.
 
-*После фразы A «I review applications» покажи нижнюю схему.*
+*My teams → Applicants у Steppe Lab → View profile → Close. Затем Decline → Confirm decline → Restore → Confirm restore → Accept → Confirm accept.*
 
-I compare teams and apply. If I see no results, I clear the filters and try again.
+**A** I can read the message and check the profile. What if I click Decline by mistake? The application goes to the archive. I can click Restore to bring it back. Now I’ll accept it. The student only had to apply once.
 
-### 08 · Team cards · 1:51-2:05
+*Discover → Applications в шапке → обнови страницу → View application → View team.*
 
-I designed the search page and the team cards. I can see which teams need a designer and how many places are open.
+**B** I’ll refresh the page. It still says Accepted. And when I open the team, the design role is gone. Both developer places are still open.
 
-### 11 · Figma · Find a role · 2:54-3:23
+### 14 / Verification and next steps · 9:40-10:23 · A → B
 
-*Открой вкладку участника. Покажи две команды. Role → UI/UX designer → View team.*
+**A** Does the order of the filters matter? If I choose React first and then the event, I should get the same teams. We checked 960 combinations in Figma. We also tested the app on large and small screens.
 
-I see two teams at YouthEra. I choose the designer role. Only Qazaq Coders is left. I can read about the project and the captain.
+**B** Next, we’d like to ask students to find a design role, apply and explain their status. We’ll see how long it takes and where they need help. We’d also like to add real accounts and a shared database.
 
-*Apply to join → UI/UX designer → Send application.*
+### 15 / Closing and questions · 10:23-10:55 · A → B → A
 
-I send my application. Next time, I can check my status. I can’t apply twice.
+**A** Remember our team on Friday evening? We needed a designer. I designed the tools that helped the captain explain the role and choose a teammate.
 
-### 12 · From Figma to React · 3:23-3:36
+**B** I worked on search and applications. Now, as the designer, I know I’m on the team. And my first job is to test that sign-up page.
 
-*Вернись на слайд 12.*
-
-We built the app with React and Vite. We used the same card design for each team. The browser saves our changes.
-
-### 13 · React · Apply · 3:43-3:53
-
-*После слов A «three open places» нажми Apply to join → UI/UX designer → Send application. Покажи Pending и передай управление A.*
-
-I apply as a designer. Pending means I’m waiting for an answer.
-
-### 13 · React · Status · 4:13-4:27
-
-*После Confirm accept открой Discover → Applications в шапке. Обнови страницу, затем View application → View team.*
-
-I reload the page. It still says Accepted. There are two places left, both for developers.
-
-### 14 · Next steps · 4:35-4:45
-
-*Продолжи после слов A «two screen sizes».*
-
-Next, we’ll ask students to find a team and see where they need help.
-
-### 15 · Conclusion · 4:49-4:55
-
-*Ответь A после слов «for our app».*
-
-And I found my first hackathon team!
+**A** Thank you for listening. We’re ready for your questions.
 
 ---
 
