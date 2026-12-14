@@ -12,6 +12,23 @@ const noScroll = async (page) =>
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true)
+async function checkApplicantActions(page, labels) {
+  const actions = page.getByRole('article').first().getByRole('button')
+  await expect(actions).toHaveText(labels)
+  await page.evaluate(() => document.fonts.ready)
+  const sizes = await actions.evaluateAll((buttons) =>
+    buttons.map((el) => ({
+      width: el.offsetWidth,
+      height: el.offsetHeight,
+      overflow: el.scrollWidth > el.clientWidth,
+    })),
+  )
+  for (const size of sizes) {
+    expect(Math.abs(size.width - sizes[0].width)).toBeLessThanOrEqual(1)
+    expect(size.height).toBe(44)
+    expect(size.overflow).toBe(false)
+  }
+}
 const capture = async (page, filename, testInfo) => {
   await page.evaluate(() => document.fonts.ready)
   await page.waitForFunction(() => document.getAnimations().length === 0)
@@ -56,6 +73,8 @@ test('event details stay in TeamUp and listing actions match', async ({
   await button(p, 'My teams').click()
   await button(team, 'Applicants').click()
   await expect(p.locator('h1')).toHaveText('Applicants')
+  await checkApplicantActions(p, ['Accept', 'Decline', 'View profile'])
+  await capture(p, 'applicants', info)
 })
 test('publish and manage an application across both roles', async ({
   page: p,
@@ -109,10 +128,12 @@ test('publish and manage an application across both roles', async ({
   await click('Close')
   await click('Decline')
   await click('Confirm decline')
+  await checkApplicantActions(p, ['Restore', 'View profile'])
   await click('Restore')
   await click('Confirm restore')
   await click('Accept')
   await click('Confirm accept')
+  await checkApplicantActions(p, ['View profile'])
   await expect(button(p, 'Accepted · 1')).toHaveAttribute(
     'aria-pressed',
     'true',

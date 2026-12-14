@@ -426,7 +426,7 @@ export function Workspace({ data, go, page, team }) {
                   {eventFor(t.event).name} ·{' '}
                   {spotText(total(remaining(t, data.applications)))}
                 </p>
-                <div className="listing-actions">
+                <div className="card-actions">
                   <Button kind="flat" onClick={() => go('published/' + t.id)}>
                     View listing
                   </Button>
@@ -508,7 +508,7 @@ export function Applicants({ data, update, go, team }) {
               </strong>
               <Tags items={a.profile.skills} />
               <p>{a.message}</p>
-              <div className="actions">
+              <div className="card-actions">
                 {current === 'Pending' && (
                   <>
                     <Button
@@ -555,9 +555,9 @@ export function Applicants({ data, update, go, team }) {
                     Restore
                   </Button>
                 )}
-                <button className="link" onClick={() => view(a.profile)}>
+                <Button kind="outline" onClick={() => view(a.profile)}>
                   View profile
-                </button>
+                </Button>
               </div>
             </article>
           )
